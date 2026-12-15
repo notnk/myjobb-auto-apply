@@ -1,0 +1,5 @@
+applications/
+*.pdf
+*.docx
+.env*
+*.local
