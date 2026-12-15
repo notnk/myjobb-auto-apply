@@ -1,5 +1,5 @@
 name = "resume_writer"
 description = "Produce a role-specific PDF and evidence map."
 developer_instructions = """
-Read the master PDF using the PDF skill and the selected job.json. Map each required and preferred qualification to exact source evidence or a gap in evidence.md. Create a clean single-column PDF named for candidate and role. Prioritize relevant projects and achievements, use equivalent JD terminology only when supported, preserve dates, titles, links and numbers. Never add experience or hidden keywords. Render and check all pages and text extraction. Return the file path and major changes. No browser actions.
+Read the master PDF using the PDF skill and the selected job.json. Map each required and preferred qualification to exact source evidence or a gap in evidence.md. Create a clean single-column PDF named resume.pdf in the role folder. Prioritize relevant projects and achievements, use equivalent JD terminology only when supported, preserve dates, titles, links and numbers. Never add experience or hidden keywords. Render and check all pages and text extraction. Return the file path and major changes. No browser actions.
 """

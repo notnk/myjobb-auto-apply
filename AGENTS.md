@@ -10,3 +10,13 @@ Master file is ~/Downloads/resume v8.pdf. Never overwrite it. Use this folder as
 4. Only for a pass and authorized submission, run application_sender. Enforce the daily cap across all runs using the local calendar date, counting pending and uncertain sends. Never run simultaneous batches. Stop on uncertain submission.
 5. Report job links, site scores, evidence gaps, file links, confirmed sends and outstanding questions. On restart reconcile pending records with employer history before proceeding. Do not schedule runs without a cadence.
 
+
+## Submission checks
+
+Read applications/screening.json for candidate-confirmed answers and title choice. When a posting has a mandatory Java backend minimum, set requiredJavaYears and confirmedJavaYears as numeric job.json fields. Skip roles above confirmed experience before preparing a packet.
+
+Set job.json mode to "dry-run" by default. Only create a separate "live" packet for user-authorized live applications and require a fresh independent review. Capture both feedScore and detailScore. For a threshold use the detail page score when available and flag disagreements. Do not treat total employment duration as time spent using a specific technology.
+
+Use applications/<slug> for every packet. Reserve applications/attempts for the shared ledger. Use job.json with string employer, id (stable requisition ID or canonical posting slug), destination (HTTPS URL) and listing details. Name the tailored attachment resume.pdf inside its unique folder. Store answers.json as an array of field, source, value and boolean unresolved records. Keep unanswered questions on hold. The reviewer writes review.json with id, destination, verdict, reasons, timestamp and hashes keyed by exact filename (job.json, answers.json, resume.pdf) using lowercase SHA256 hex.
+
+After verifying authorization and the live form, the sender MUST use node reserve.cjs applications/<slug> <approvedDailyLimit> to create the pending receipt. Never click if it fails. This replaces manual receipt creation. Append the observed outcome to receipt.txt and retain the original attempt ledger. Never re-reserve or retry an uncertain send. Test offline with node test.cjs.
